@@ -3,7 +3,7 @@ import { Section, Heading, FadeIn } from '../components/UI';
 
 const Accessibility: React.FC = () => {
   return (
-    <div className="pt-20">
+    <div className="">
       <Section>
         <div className="max-w-4xl mx-auto">
           <Heading center title="Accessibility Statement" subtitle="Our Commitment" />

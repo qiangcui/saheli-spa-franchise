@@ -4,7 +4,7 @@ import marketing from '../resources/marketing.png';
 
 const Support: React.FC = () => {
   return (
-    <div className="pt-20">
+    <div className="">
       {/* Hero */}
       <div className="relative bg-black py-24">
         <div className="container mx-auto px-6 text-center text-white">

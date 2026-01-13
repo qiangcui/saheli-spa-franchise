@@ -3,7 +3,7 @@ import { Section, Heading, FadeIn } from '../components/UI';
 
 const TermsOfService: React.FC = () => {
   return (
-    <div className="pt-20">
+    <div className="">
       <Section>
         <div className="max-w-4xl mx-auto">
           <Heading center title="Terms of Service" subtitle="Usage Agreement" />

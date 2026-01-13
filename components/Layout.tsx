@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, ChevronDown, Instagram, Facebook, Linkedin } from 'lucide-react';
+import { Menu, X, ChevronDown, Instagram, Facebook, Linkedin, ChevronUp } from 'lucide-react';
 import { NAVIGATION } from '../constants';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Logo } from './Logo';
@@ -9,11 +9,24 @@ import { Button } from './UI';
 const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSubMenu, setActiveSubMenu] = useState<string | null>(null);
+  const [showScrollTop, setShowScrollTop] = useState(false);
   const location = useLocation();
 
   useEffect(() => {
     setMobileMenuOpen(false);
   }, [location]);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setShowScrollTop(window.scrollY > 400);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   return (
     <div className="flex flex-col min-h-screen font-sans text-white bg-luxury-black">
@@ -21,7 +34,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
       <nav className="fixed w-full z-50 bg-luxury-black/95 backdrop-blur-sm shadow-sm transition-all duration-300 border-b border-white/10">
         <div className="container mx-auto px-6 py-4 flex justify-between items-center">
           <Link to="/" className="flex items-center group">
-            <Logo className="w-24 h-24" />
+            <Logo className="w-20 h-20 lg:w-24 lg:h-24" />
           </Link>
 
           {/* Desktop Nav */}
@@ -118,7 +131,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
       </nav>
 
       {/* Main Content */}
-      <main className="flex-grow pt-24">
+      <main className="flex-grow pt-24 lg:pt-28">
         {children}
       </main>
 
@@ -127,7 +140,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
         <div className="container mx-auto px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 border-b border-white/10 pb-16">
           <div className="md:col-span-1">
             <div className="flex items-center mb-6">
-              <Logo className="w-32 h-32" />
+              <Logo className="w-24 h-24 lg:w-32 lg:h-32" />
             </div>
             <p className="text-white text-[15.75px] leading-relaxed mb-8 font-sans">
               Redefining beauty through the ancient art of threading. A luxury franchise opportunity for modern entrepreneurs.
@@ -177,6 +190,20 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
           &copy; {new Date().getFullYear()} Saheli Spa Franchise. All rights reserved.
         </div>
       </footer>
+      <AnimatePresence>
+        {showScrollTop && (
+          <motion.button
+            initial={{ opacity: 0, scale: 0.8, y: 20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.8, y: 20 }}
+            onClick={scrollToTop}
+            className="fixed bottom-8 right-8 z-[60] bg-gold-500 text-white p-4 rounded-sm shadow-[0_10px_30px_rgba(198,164,46,0.4)] hover:bg-gold-600 transition-all group"
+            aria-label="Scroll to top"
+          >
+            <ChevronUp className="w-6 h-6 group-hover:-translate-y-1 transition-transform" />
+          </motion.button>
+        )}
+      </AnimatePresence>
     </div>
   );
 };

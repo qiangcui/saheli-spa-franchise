@@ -19,14 +19,21 @@ const ABBR_TO_NAME: { [key: string]: string } = {
     "VA": "Virginia", "WA": "Washington", "WV": "West Virginia", "WI": "Wisconsin", "WY": "Wyoming"
 };
 
+const AVAILABLE_STATES = [
+    "TX", "FL", "CA", "NY", "IL", "GA", "CO", "AZ", "WA", "NC",
+    "NV", "UT", "NM", "OR", "ID", "MT", "WY", "ND", "SD", "NE",
+    "KS", "OK", "MO", "AR", "LA", "MS", "AL", "TN", "KY", "OH",
+    "MI", "WI", "MN", "IA", "PA", "VA", "WV", "MD", "DE", "NJ",
+    "CT", "RI", "MA", "NH", "VT", "ME", "SC", "IN"
+];
+
 const NAME_TO_ABBR: { [key: string]: string } = Object.fromEntries(
     Object.entries(ABBR_TO_NAME).map(([abbr, name]) => [name, abbr])
 );
 
 const USAMap: React.FC<USAMapProps> = ({ onStateClick, selectedState }) => {
     const isAvailable = (stateId: string) => {
-        const premiumTerritories = ["TX", "FL", "CA", "NY", "IL", "GA", "CO", "AZ", "WA", "NC"];
-        return premiumTerritories.includes(stateId);
+        return AVAILABLE_STATES.includes(stateId);
     };
 
     const mapHandler = (event: any) => {
@@ -66,7 +73,7 @@ const USAMap: React.FC<USAMapProps> = ({ onStateClick, selectedState }) => {
           outline: none !important;
         }
         /* Style for available states */
-        ${["TX", "FL", "CA", "NY", "IL", "GA", "CO", "AZ", "WA", "NC"].map(abbr => `
+        ${AVAILABLE_STATES.map(abbr => `
           .usa-map-container path[data-name="${abbr}"] {
             cursor: pointer;
           }
@@ -78,7 +85,7 @@ const USAMap: React.FC<USAMapProps> = ({ onStateClick, selectedState }) => {
         `).join('')}
         
         /* Style for unavailable states */
-        .usa-map-container path:not(${["TX", "FL", "CA", "NY", "IL", "GA", "CO", "AZ", "WA", "NC"].map(abbr => `[data-name="${abbr}"]`).join(',')}) {
+        .usa-map-container path:not(${AVAILABLE_STATES.map(abbr => `[data-name="${abbr}"]`).join(',')}) {
           pointer-events: none;
           opacity: 0.6;
         }

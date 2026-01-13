@@ -6,15 +6,15 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   fullWidth?: boolean;
 }
 
-export const Button: React.FC<ButtonProps> = ({ 
-  children, 
-  variant = 'primary', 
+export const Button: React.FC<ButtonProps> = ({
+  children,
+  variant = 'primary',
   fullWidth = false,
   className = '',
-  ...props 
+  ...props
 }) => {
   const baseClasses = "py-4 px-8 text-base font-bold uppercase tracking-[0.15em] transition-all duration-300 disabled:opacity-50 rounded-sm";
-  
+
   const variants = {
     primary: "bg-gold-500 text-white hover:bg-gold-600 border border-gold-500",
     outline: "bg-transparent text-white border-2 border-white hover:bg-white hover:text-luxury-black",
@@ -24,7 +24,7 @@ export const Button: React.FC<ButtonProps> = ({
   };
 
   return (
-    <button 
+    <button
       className={`${baseClasses} ${variants[variant]} ${fullWidth ? 'w-full' : ''} ${className}`}
       {...props}
     >
@@ -41,19 +41,19 @@ export const Input: React.FC<InputProps> = ({ label, className = '', ...props })
   return (
     <div className="mb-4">
       {label && <label className="block text-base font-bold uppercase tracking-widest text-white mb-2">{label}</label>}
-      <input 
+      <input
         className={`w-full bg-luxury-black border border-white/10 p-3 text-base outline-none focus:border-gold-500 transition-colors text-white rounded-sm placeholder-gray-500 ${className}`}
-        {...props} 
+        {...props}
       />
     </div>
   );
 };
 
-export const Section: React.FC<{ 
-  children: React.ReactNode; 
-  className?: string; 
+export const Section: React.FC<{
+  children: React.ReactNode;
+  className?: string;
   id?: string;
-  dark?: boolean; 
+  dark?: boolean;
   gray?: boolean;
 }> = ({ children, className = '', id, dark = false, gray = false }) => {
   let bgClass = 'bg-luxury-black text-white';
@@ -61,9 +61,9 @@ export const Section: React.FC<{
   if (gray) bgClass = 'bg-luxury-charcoal text-white'; // Slightly lighter background
 
   return (
-    <section 
+    <section
       id={id}
-      className={`py-20 md:py-28 ${bgClass} ${className}`}
+      className={`py-12 md:py-20 lg:py-28 ${bgClass} ${className}`}
     >
       <div className="container mx-auto px-6 max-w-7xl">
         {children}

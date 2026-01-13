@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 
 const Investment: React.FC = () => {
   return (
-    <div className="pt-20">
+    <div className="pt-[18px] md:pt-8">
       <Section gray>
         <Heading center title="Financial Investment" subtitle="Overview" />
         <div className="max-w-4xl mx-auto text-center mb-12">

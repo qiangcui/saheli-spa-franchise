@@ -82,7 +82,7 @@ const Apply: React.FC = () => {
   };
 
   return (
-    <div className="pt-20">
+    <div className="">
       <Section gray>
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-12">

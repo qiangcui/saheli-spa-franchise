@@ -114,7 +114,7 @@ const Home: React.FC = () => {
 
           <div className="relative z-10">
             <FadeIn>
-              <div className="mb-8">
+              <div className="mb-8 mt-12 lg:mt-0">
                 <div className="flex items-center gap-3 mb-4">
                   <div className="h-[1px] w-8 bg-gold-400"></div>
                   <span className="text-gold-400 font-bold tracking-[0.2em] text-base uppercase block">Franchise Opportunity</span>

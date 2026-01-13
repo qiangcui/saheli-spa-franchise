@@ -4,7 +4,7 @@ import { Mail, Phone, MapPin } from 'lucide-react';
 
 const Contact: React.FC = () => {
   return (
-    <div className="pt-20">
+    <div className="pt-[18px] md:pt-8">
       <Section>
         <Heading center title="Contact Us" subtitle="Get in Touch" />
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mt-12">

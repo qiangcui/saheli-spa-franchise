@@ -7,7 +7,7 @@ import story3 from '../resources/story3.png';
 
 const Brand: React.FC = () => {
   return (
-    <div className="pt-20">
+    <div className="pt-[18px] md:pt-8">
       <Section gray>
         <div className="max-w-4xl mx-auto text-center">
           <FadeIn>

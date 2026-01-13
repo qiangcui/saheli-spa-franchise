@@ -8,7 +8,7 @@ const FAQ: React.FC = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <div className="pt-20">
+    <div className="pt-[18px] md:pt-8">
       <Section gray>
         <Heading center title="Frequently Asked Questions" subtitle="Common Queries" />
         <div className="max-w-3xl mx-auto mt-12">

@@ -7,7 +7,7 @@ const Team: React.FC = () => {
   const member = TEAM[0];
 
   return (
-    <div className="pt-20">
+    <div className="pt-[18px] md:pt-8">
       <Section>
         <div className="text-center mb-16">
           <Heading center title="Leadership" subtitle="Visionary" />

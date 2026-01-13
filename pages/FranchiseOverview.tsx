@@ -9,7 +9,7 @@ import {
 
 const FranchiseOverview: React.FC = () => {
   return (
-    <div className="pt-20">
+    <div className="pt-[18px] md:pt-8">
       <Section className="bg-luxury-black">
         <div className="max-w-6xl mx-auto mb-24">
           <FadeIn>
