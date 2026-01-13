@@ -1,11 +1,12 @@
 import React, { useState, useRef } from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowRight, Check, MapPin, Store, DollarSign, Users, TrendingUp, Gem, Scissors } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
+import { ArrowRight, Check, MapPin, Store, DollarSign, Users, TrendingUp, Gem, Scissors, X } from 'lucide-react';
 import { Button, Section, Heading, FadeIn, Input, FlipCard, CountUp } from '../components/UI';
 import { AnimatePresence, motion } from 'framer-motion';
 
 import store2 from '../resources/store2.jpeg';
 import home1 from '../resources/home1.png';
+import USAMap from '../components/USAMap';
 
 // List of US States for Dropdown
 const US_STATES = [
@@ -22,6 +23,9 @@ const Home: React.FC = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [countdown, setCountdown] = useState(5);
+  const [isPopupOpen, setIsPopupOpen] = useState(false);
+  const [popupState, setPopupState] = useState('');
+  const navigate = useNavigate();
   const formRef = useRef<HTMLDivElement>(null);
   const formElementRef = useRef<HTMLFormElement>(null);
 
@@ -46,6 +50,16 @@ const Home: React.FC = () => {
     if (formRef.current) {
       formRef.current.scrollIntoView({ behavior: 'smooth' });
     }
+  };
+
+  const handleMapStateClick = (stateName: string) => {
+    setPopupState(stateName);
+    setIsPopupOpen(true);
+  };
+
+  const handlePopupAction = () => {
+    setIsPopupOpen(false);
+    navigate(`/apply?state=${encodeURIComponent(popupState)}`);
   };
 
   const handleFormSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -445,15 +459,17 @@ const Home: React.FC = () => {
       </Section>
 
       {/* Available Territories Callout */}
-      <Section className="bg-luxury-black relative overflow-hidden border-t border-white/10">
-        <div className="max-w-4xl mx-auto text-center relative z-10">
+      <Section className="bg-luxury-black relative overflow-hidden border-t border-gold-500/20">
+        <div className="max-w-5xl mx-auto text-center relative z-10">
           <Heading center title="Available Territories" subtitle="Nationwide Growth" />
-          <p className="text-white text-xl mb-10 leading-relaxed">
-            Saheli Eyebrow Threading is expanding rapidly across the country. We have prime territories available in major metropolitan areas. Whether you’re looking to own a single studio or develop a region, we invite you to check availability for your desired market.
+          <p className="text-white text-xl mb-12 leading-relaxed opacity-80">
+            Saheli Eyebrow Threading is expanding rapidly across the country. Check below to see if your market is available and <span className="text-gold-500 font-bold">click on a state</span> to start your application.
           </p>
-          <div className="flex flex-col sm:flex-row justify-center gap-4">
-            <Button variant="primary" onClick={handleScrollToForm}>Check Availability</Button>
-          </div>
+
+          <USAMap
+            selectedState={selectedState}
+            onStateClick={handleMapStateClick}
+          />
         </div>
       </Section>
 
@@ -470,6 +486,63 @@ const Home: React.FC = () => {
           </FadeIn>
         </div>
       </section>
+
+      {/* Territory Popup */}
+      <AnimatePresence>
+        {isPopupOpen && (
+          <div className="fixed inset-0 z-[100] flex items-center justify-center p-6">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setIsPopupOpen(false)}
+              className="absolute inset-0 bg-black/90 backdrop-blur-md"
+            />
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.9, y: 20 }}
+              className="relative w-full max-w-2xl bg-luxury-black border border-gold-500/20 shadow-[0_50px_100px_-20px_rgba(0,0,0,1)] rounded-sm overflow-hidden"
+            >
+              <button
+                onClick={() => setIsPopupOpen(false)}
+                className="absolute top-4 right-4 text-white/40 hover:text-gold-500 transition-colors z-10"
+              >
+                <X size={24} />
+              </button>
+
+              <div className="p-12 text-center">
+                <div className="w-20 h-20 bg-gold-500/10 rounded-full flex items-center justify-center mx-auto mb-8 border border-gold-500/20">
+                  <MapPin className="text-gold-500 w-10 h-10" />
+                </div>
+
+                <h3 className="font-heading text-2xl md:text-3xl font-bold text-white mb-4 uppercase tracking-widest">
+                  {popupState}
+                </h3>
+
+                <div className="w-12 h-1 bg-gold-500 mx-auto mb-6"></div>
+
+                <p className="text-xl text-white/70 mb-10 leading-relaxed font-serif italic">
+                  We have territory available in <span className="text-gold-500">{popupState}</span>!
+                </p>
+
+                <Button
+                  variant="primary"
+                  fullWidth
+                  className="py-6 text-lg uppercase tracking-widest shadow-2xl"
+                  onClick={handlePopupAction}
+                >
+                  Own A Saheli Spa in {popupState}
+                </Button>
+
+                <p className="mt-8 text-xs text-white/30 uppercase tracking-[0.3em]">
+                  Limited Opportunities Available in this Region
+                </p>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
     </>
   );
 };

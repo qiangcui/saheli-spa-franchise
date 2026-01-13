@@ -1,4 +1,5 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Check } from 'lucide-react';
 import { Section, Heading, Button, FadeIn, Input } from '../components/UI';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -18,8 +19,16 @@ const Apply: React.FC = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [countdown, setCountdown] = useState(5);
+  const [searchParams] = useSearchParams();
   const formRef = useRef<HTMLFormElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const stateParam = searchParams.get('state');
+    if (stateParam && US_STATES.includes(stateParam)) {
+      setSelectedState(stateParam);
+    }
+  }, [searchParams]);
 
   // Handle countdown and auto-reset
   React.useEffect(() => {
