@@ -6,12 +6,12 @@ import { AnimatePresence, motion } from 'framer-motion';
 
 // List of US States for Dropdown
 const US_STATES = [
-    "Alabama", "Alaska", "Arizona", "Arkansas", "California", "Colorado", "Connecticut", "Delaware", "Florida", "Georgia", 
-    "Hawaii", "Idaho", "Illinois", "Indiana", "Iowa", "Kansas", "Kentucky", "Louisiana", "Maine", "Maryland", 
-    "Massachusetts", "Michigan", "Minnesota", "Mississippi", "Missouri", "Montana", "Nebraska", "Nevada", "New Hampshire", 
-    "New Jersey", "New Mexico", "New York", "North Carolina", "North Dakota", "Ohio", "Oklahoma", "Oregon", "Pennsylvania", 
-    "Rhode Island", "South Carolina", "South Dakota", "Tennessee", "Texas", "Utah", "Vermont", "Virginia", "Washington", 
-    "West Virginia", "Wisconsin", "Wyoming"
+  "Alabama", "Alaska", "Arizona", "Arkansas", "California", "Colorado", "Connecticut", "Delaware", "Florida", "Georgia",
+  "Hawaii", "Idaho", "Illinois", "Indiana", "Iowa", "Kansas", "Kentucky", "Louisiana", "Maine", "Maryland",
+  "Massachusetts", "Michigan", "Minnesota", "Mississippi", "Missouri", "Montana", "Nebraska", "Nevada", "New Hampshire",
+  "New Jersey", "New Mexico", "New York", "North Carolina", "North Dakota", "Ohio", "Oklahoma", "Oregon", "Pennsylvania",
+  "Rhode Island", "South Carolina", "South Dakota", "Tennessee", "Texas", "Utah", "Vermont", "Virginia", "Washington",
+  "West Virginia", "Wisconsin", "Wyoming"
 ];
 
 const Home: React.FC = () => {
@@ -32,9 +32,9 @@ const Home: React.FC = () => {
         <div className="lg:w-1/2 flex flex-col justify-center p-8 lg:p-16 xl:p-24 relative z-10 lg:sticky lg:top-20 lg:h-[calc(100vh-80px)] overflow-hidden">
           {/* Background Image & Overlay */}
           <div className="absolute inset-0 z-0">
-            <img 
-              src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?q=80&w=2036&auto=format&fit=crop" 
-              alt="Luxury Salon Interior" 
+            <img
+              src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?q=80&w=2036&auto=format&fit=crop"
+              alt="Luxury Salon Interior"
               className="w-full h-full object-cover grayscale opacity-60"
             />
             <div className="absolute inset-0 bg-gradient-to-r from-luxury-black/95 to-luxury-black/70"></div>
@@ -47,25 +47,25 @@ const Home: React.FC = () => {
                   <div className="h-[1px] w-8 bg-gold-400"></div>
                   <span className="text-gold-400 font-bold tracking-[0.2em] text-base uppercase block">Franchise Opportunity</span>
                 </div>
-                
+
                 <h1 className="font-serif text-4xl xl:text-6xl text-white mt-2 mb-8 leading-tight">
-                  From Denver to <br/>
+                  From Denver to <br />
                   <span className="italic text-gold-200 font-light">your community.</span>
                 </h1>
 
                 <div className="border-l-2 border-gold-500 pl-6 mb-10">
-                   <h2 className="text-xl md:text-2xl text-white font-heading font-light uppercase tracking-wide">
-                     Proven beauty & wellness franchise opportunities
-                   </h2>
+                  <h2 className="text-xl md:text-2xl text-white font-heading font-light uppercase tracking-wide">
+                    Proven beauty & wellness franchise opportunities
+                  </h2>
                 </div>
 
                 <p className="text-white text-xl mb-10 leading-8 font-sans font-light max-w-lg">
                   Congratulations on taking your first steps towards owning a Saheli Spa Franchise. Please complete this form with as much detail as possible.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4">
-                   <Link to="/franchise">
-                      <Button variant="white-gold" className="w-full sm:w-auto">Franchise Services</Button>
-                   </Link>
+                  <Link to="/franchise">
+                    <Button variant="white-gold" className="w-full sm:w-auto">Franchise Services</Button>
+                  </Link>
                 </div>
               </div>
             </FadeIn>
@@ -78,10 +78,10 @@ const Home: React.FC = () => {
             <FadeIn delay={0.2}>
               <div className="bg-luxury-gray p-6 md:p-8 rounded-sm shadow-xl border-t-4 border-gold-500">
                 <form className="space-y-6">
-                  
+
                   {/* Section 1: Personal Information */}
                   <div>
-                    <h3 className="font-heading text-lg font-bold text-white mb-6 uppercase tracking-wide border-b border-white/10 pb-2">
+                    <h3 className="font-heading text-base font-bold text-white mb-6 uppercase tracking-wide border-b border-white/10 pb-2">
                       Personal Information
                     </h3>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -90,16 +90,16 @@ const Home: React.FC = () => {
                         <input className="w-full bg-luxury-black border border-white/10 p-3 outline-none focus:border-gold-500 transition-colors text-white text-base rounded-sm" required />
                       </div>
                       <div>
-                         <label className="block text-base font-bold uppercase tracking-widest text-white mb-2">Desired Territory *</label>
-                         <select 
-                            className="w-full bg-luxury-black border border-white/10 p-3 outline-none focus:border-gold-500 transition-colors text-white text-base rounded-sm" 
-                            required
-                            value={selectedState}
-                            onChange={(e) => setSelectedState(e.target.value)}
-                         >
+                        <label className="block text-base font-bold uppercase tracking-widest text-white mb-2">Desired Territory *</label>
+                        <select
+                          className="w-full bg-luxury-black border border-white/10 p-3 outline-none focus:border-gold-500 transition-colors text-white text-base rounded-sm"
+                          required
+                          value={selectedState}
+                          onChange={(e) => setSelectedState(e.target.value)}
+                        >
                           <option value="">--- Select Choice ---</option>
                           {US_STATES.map(state => (
-                              <option key={state} value={state}>{state}</option>
+                            <option key={state} value={state}>{state}</option>
                           ))}
                         </select>
                       </div>
@@ -108,7 +108,7 @@ const Home: React.FC = () => {
 
                   {/* Section 2: Employment History */}
                   <div>
-                    <h3 className="font-heading text-lg font-bold text-white mb-6 uppercase tracking-wide border-b border-white/10 pb-2">
+                    <h3 className="font-heading text-base font-bold text-white mb-6 uppercase tracking-wide border-b border-white/10 pb-2">
                       Employment / Business Experience History
                     </h3>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-4">
@@ -120,7 +120,7 @@ const Home: React.FC = () => {
 
                   {/* Section 3: Former Employment */}
                   <div>
-                    <h3 className="font-heading text-lg font-bold text-white mb-6 uppercase tracking-wide border-b border-white/10 pb-2">
+                    <h3 className="font-heading text-base font-bold text-white mb-6 uppercase tracking-wide border-b border-white/10 pb-2">
                       Former Employment / Business Experience History
                     </h3>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-4">
@@ -132,7 +132,7 @@ const Home: React.FC = () => {
 
                   {/* Section 4: Financial Information */}
                   <div>
-                    <h3 className="font-heading text-lg font-bold text-white mb-6 uppercase tracking-wide border-b border-white/10 pb-2">
+                    <h3 className="font-heading text-base font-bold text-white mb-6 uppercase tracking-wide border-b border-white/10 pb-2">
                       Financial Information
                     </h3>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-4">
@@ -140,13 +140,13 @@ const Home: React.FC = () => {
                       <Input label="Total Annual Income" />
                     </div>
                     <div>
-                        <label className="block text-base font-bold uppercase tracking-widest text-white mb-2">Liquid Capital *</label>
-                        <select className="w-full bg-luxury-black border border-white/10 p-3 outline-none focus:border-gold-500 transition-colors text-white text-base rounded-sm" required>
-                          <option value="">--- Select Choice ---</option>
-                          <option value="<50k">&lt; 50K</option>
-                          <option value="50K-100K">50K - 100K</option>
-                          <option value="100K+">100K+</option>
-                        </select>
+                      <label className="block text-base font-bold uppercase tracking-widest text-white mb-2">Liquid Capital *</label>
+                      <select className="w-full bg-luxury-black border border-white/10 p-3 outline-none focus:border-gold-500 transition-colors text-white text-base rounded-sm" required>
+                        <option value="">--- Select Choice ---</option>
+                        <option value="<50k">&lt; 50K</option>
+                        <option value="50K-100K">50K - 100K</option>
+                        <option value="100K+">100K+</option>
+                      </select>
                     </div>
                   </div>
 
@@ -158,19 +158,19 @@ const Home: React.FC = () => {
                         By signing below, you consent to Saheli Eyebrow Threading using automated technology, including emails and SMS messages, to contact you at the phone number and email address you provide. View our Privacy Policy.
                       </label>
                     </div>
-                    
+
                     <div className="mb-6">
                       <label className="block text-base font-bold uppercase tracking-widest text-white mb-2">Signature</label>
-                      <input 
-                        type="text" 
+                      <input
+                        type="text"
                         placeholder="Type your full name as signature"
-                        className="w-full bg-transparent border-b-2 border-white/20 p-4 outline-none focus:border-gold-500 transition-colors text-white font-script text-2xl" 
-                        required 
+                        className="w-full bg-transparent border-b-2 border-white/20 p-4 outline-none focus:border-gold-500 transition-colors text-white font-script text-2xl"
+                        required
                       />
                       <p className="text-sm text-white mt-2">By signing, you agree to receive franchise opportunity information via SMS, calls and emails from Saheli Eyebrow Threading.</p>
                     </div>
 
-                    <Button fullWidth variant="primary" className="mt-4 shadow-xl hover:shadow-2xl text-lg py-5">Submit Application</Button>
+                    <Button fullWidth variant="primary" className="mt-4 shadow-xl hover:shadow-2xl text-base py-5">Submit Application</Button>
                   </div>
                 </form>
               </div>
@@ -202,9 +202,9 @@ const Home: React.FC = () => {
           <FadeIn>
             <div className="relative">
               <div className="absolute -top-4 -left-4 w-24 h-24 bg-gold-500/20 rounded-full opacity-50 blur-xl"></div>
-              <img 
-                src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?q=80&w=2070&auto=format&fit=crop" 
-                alt="Consultation" 
+              <img
+                src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?q=80&w=2070&auto=format&fit=crop"
+                alt="Consultation"
                 className="w-full rounded-sm shadow-2xl relative z-10 grayscale-[30%]"
               />
             </div>
@@ -214,20 +214,20 @@ const Home: React.FC = () => {
             <Heading title="About Us" subtitle="Our Heritage" />
             <div className="text-[15.75px] text-white leading-relaxed mb-10">
               <p>
-                Established by Gita Bhandari, an eyebrow artist with a passion for art and entrepreneurship, Saheli Spa has grown from a single salon to a regional leader, fueled by a loyal customer base. 
+                Established by Gita Bhandari, an eyebrow artist with a passion for art and entrepreneurship, Saheli Spa has grown from a single salon to a regional leader, fueled by a loyal customer base.
               </p>
               <p className="mt-4">
                 A thriving spa and beauty business with five locations in Denver, Colorado, Saheli Spa is recognized for its clean, welcoming atmosphere and organized operations. Now franchising, Saheli Spa aims to share its proven business model and commitment to high-quality services with entrepreneurs seeking to replicate its success.
               </p>
             </div>
-            
+
             <div className="grid grid-cols-2 gap-4">
-               <Link to="/franchise">
+              <Link to="/franchise">
                 <Button variant="dark" fullWidth>Model</Button>
-               </Link>
-               <Link to="/franchise/investment">
+              </Link>
+              <Link to="/franchise/investment">
                 <Button variant="outline" fullWidth>Investment</Button>
-               </Link>
+              </Link>
             </div>
           </FadeIn>
         </div>
@@ -235,15 +235,15 @@ const Home: React.FC = () => {
 
       {/* Why Join - Cards Section */}
       <Section>
-        <Heading 
-          center 
-          title="Why Saheli Spa?" 
-          subtitle="4 Great Reasons To Join Us" 
+        <Heading
+          center
+          title="Why Saheli Spa?"
+          subtitle="4 Great Reasons To Join Us"
           className="max-w-4xl mx-auto"
         />
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-16">
           <FadeIn delay={0.1}>
-            <motion.div 
+            <motion.div
               whileHover={{ y: -10 }}
               className="bg-luxury-gray shadow-lg border border-white/5 p-8 flex flex-col items-center text-center rounded-sm h-full"
             >
@@ -261,7 +261,7 @@ const Home: React.FC = () => {
           </FadeIn>
 
           <FadeIn delay={0.2}>
-            <motion.div 
+            <motion.div
               whileHover={{ y: -10 }}
               className="bg-luxury-gray shadow-lg border border-white/5 p-8 flex flex-col items-center text-center rounded-sm h-full"
             >
@@ -279,7 +279,7 @@ const Home: React.FC = () => {
           </FadeIn>
 
           <FadeIn delay={0.3}>
-            <motion.div 
+            <motion.div
               whileHover={{ y: -10 }}
               className="bg-luxury-gray shadow-lg border border-white/5 p-8 flex flex-col items-center text-center rounded-sm h-full"
             >
@@ -297,7 +297,7 @@ const Home: React.FC = () => {
           </FadeIn>
 
           <FadeIn delay={0.4}>
-            <motion.div 
+            <motion.div
               whileHover={{ y: -10 }}
               className="bg-luxury-gray shadow-lg border border-white/5 p-8 flex flex-col items-center text-center rounded-sm h-full"
             >
@@ -323,16 +323,16 @@ const Home: React.FC = () => {
         </div>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8">
           {[
-            "Threading", "Eyelash Extension", "Eyelash Refills", "Waxing Services", 
+            "Threading", "Eyelash Extension", "Eyelash Refills", "Waxing Services",
             "Henna For Hair", "Eyebrow Tinting", "Services For Men", "Facial Services", "Lash Lifting", "Brow Lamination"
           ].map((service, i) => (
-            <motion.div 
-              key={i} 
+            <motion.div
+              key={i}
               className="bg-luxury-black p-6 rounded-sm shadow-sm text-center border border-white/5 hover:border-gold-500 transition-all cursor-default flex flex-col items-center justify-center h-48"
               whileHover={{ y: -5 }}
             >
               <div className="w-12 h-12 bg-luxury-charcoal rounded-full flex items-center justify-center mb-5 border border-white/10">
-                 <Scissors className="w-6 h-6 text-gold-500" />
+                <Scissors className="w-6 h-6 text-gold-500" />
               </div>
               <span className="font-heading font-medium text-lg uppercase tracking-wide text-white">{service}</span>
             </motion.div>
