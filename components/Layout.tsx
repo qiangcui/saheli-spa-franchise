@@ -82,11 +82,20 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
             >
               {NAVIGATION.map((item) => (
                 <div key={item.path} className="border-b border-white/10 py-4">
-                  <div className="flex justify-between items-center" onClick={() => item.subItems && setActiveSubMenu(activeSubMenu === item.label ? null : item.label)}>
-                    <Link to={item.subItems ? '#' : item.path} className="text-lg font-heading font-bold text-white uppercase tracking-wider">
-                      {item.label}
-                    </Link>
-                    {item.subItems && <ChevronDown className={`transform transition-transform text-white ${activeSubMenu === item.label ? 'rotate-180' : ''}`} />}
+                  <div className="flex justify-between items-center">
+                    {item.subItems ? (
+                      <button
+                        onClick={() => setActiveSubMenu(activeSubMenu === item.label ? null : item.label)}
+                        className="text-lg font-heading font-bold text-white uppercase tracking-wider text-left w-full flex justify-between items-center"
+                      >
+                        {item.label}
+                        <ChevronDown className={`transform transition-transform text-white ${activeSubMenu === item.label ? 'rotate-180' : ''}`} />
+                      </button>
+                    ) : (
+                      <Link to={item.path} className="text-lg font-heading font-bold text-white uppercase tracking-wider">
+                        {item.label}
+                      </Link>
+                    )}
                   </div>
 
                   {item.subItems && activeSubMenu === item.label && (
@@ -124,9 +133,9 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
               Redefining beauty through the ancient art of threading. A luxury franchise opportunity for modern entrepreneurs.
             </p>
             <div className="flex space-x-6">
-              <a href="#" className="text-white hover:text-gold-500 transition-colors transform hover:scale-110"><Instagram size={22} /></a>
-              <a href="#" className="text-white hover:text-gold-500 transition-colors transform hover:scale-110"><Facebook size={22} /></a>
-              <a href="#" className="text-white hover:text-gold-500 transition-colors transform hover:scale-110"><Linkedin size={22} /></a>
+              <a href="#!" className="text-white hover:text-gold-500 transition-colors transform hover:scale-110"><Instagram size={22} /></a>
+              <a href="#!" className="text-white hover:text-gold-500 transition-colors transform hover:scale-110"><Facebook size={22} /></a>
+              <a href="#!" className="text-white hover:text-gold-500 transition-colors transform hover:scale-110"><Linkedin size={22} /></a>
             </div>
           </div>
 

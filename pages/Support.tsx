@@ -1,5 +1,6 @@
 import React from 'react';
 import { Section, Heading, FadeIn } from '../components/UI';
+import marketing from '../resources/marketing.png';
 
 const Support: React.FC = () => {
   return (
@@ -41,7 +42,7 @@ const Support: React.FC = () => {
                 </ul>
               </div>
             </FadeIn>
-            
+
             <FadeIn delay={0.2}>
               <div className="bg-luxury-black text-white p-10 border border-white/5 shadow-lg rounded-sm h-full">
                 <h3 className="font-serif text-3xl mb-4 text-white">Post-Opening</h3>
@@ -65,26 +66,26 @@ const Support: React.FC = () => {
 
           {/* Marketing & Ongoing Support Blurbs */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-             <FadeIn>
-                <img src="https://picsum.photos/seed/marketing_social/800/600" className="rounded-sm shadow-xl grayscale-[40%]" alt="Marketing" />
-             </FadeIn>
-             <FadeIn delay={0.2}>
-                <Heading title="Marketing & Support" subtitle="Continuous Growth" />
-                <div className="space-y-8">
-                  <div>
-                    <h4 className="font-bold text-lg mb-2 text-white">Marketing</h4>
-                    <p className="text-white text-lg leading-relaxed">
-                      We use unique marketing strategies to keep our regular customers returning and to entice new ones to join us.
-                    </p>
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-lg mb-2 text-white">Ongoing Support</h4>
-                    <p className="text-white text-lg leading-relaxed">
-                      In addition to our training program, you will have ongoing support and resources to help keep you and your staff knowledgeable and competitive - from startup and beyond.
-                    </p>
-                  </div>
+            <FadeIn>
+              <img src={marketing} className="rounded-sm shadow-xl w-full h-[400px] object-cover" alt="Marketing" />
+            </FadeIn>
+            <FadeIn delay={0.2}>
+              <Heading title="Marketing & Support" subtitle="Continuous Growth" />
+              <div className="space-y-8">
+                <div>
+                  <h4 className="font-bold text-lg mb-2 text-white">Marketing</h4>
+                  <p className="text-white text-lg leading-relaxed">
+                    We use unique marketing strategies to keep our regular customers returning and to entice new ones to join us.
+                  </p>
                 </div>
-             </FadeIn>
+                <div>
+                  <h4 className="font-bold text-lg mb-2 text-white">Ongoing Support</h4>
+                  <p className="text-white text-lg leading-relaxed">
+                    In addition to our training program, you will have ongoing support and resources to help keep you and your staff knowledgeable and competitive - from startup and beyond.
+                  </p>
+                </div>
+              </div>
+            </FadeIn>
           </div>
         </div>
       </Section>

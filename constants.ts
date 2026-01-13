@@ -3,8 +3,8 @@ import { NavItem, FAQItem, TeamMember, StatItem } from './types';
 export const NAVIGATION: NavItem[] = [
   { label: 'Home', path: '/' },
   { label: 'Brand Story', path: '/brand' },
-  { 
-    label: 'Franchise Opportunity', 
+  {
+    label: 'Franchise Opportunity',
     path: '/franchise',
     subItems: [
       { label: 'Overview', path: '/franchise' },
@@ -45,19 +45,7 @@ export const TEAM: TeamMember[] = [
     name: "Gita Bhandari",
     role: "Founder & CEO",
     bio: "Saheli Spa began as a passion project for Gita Bhandari, whose artistic talent and ambition as an eyebrow artist inspired her to create a business that allowed her to take control of her career and life. Established in Denver, Colorado.",
-    image: "https://picsum.photos/seed/gita/400/500"
-  },
-  {
-    name: "Elena Ross",
-    role: "Director of Operations",
-    bio: "Elena brings a wealth of franchise experience, ensuring that every Saheli Spa location operates at peak efficiency while maintaining our high standards of guest care.",
-    image: "https://picsum.photos/seed/founder2/400/500"
-  },
-  {
-    name: "Marcus Thorne",
-    role: "Head of Training",
-    bio: "Marcus oversees our rigorous training academy, ensuring every technician and franchise partner is equipped with the skills needed to succeed from day one.",
-    image: "https://picsum.photos/seed/founder3/400/500"
+    image: ""
   }
 ];
 
