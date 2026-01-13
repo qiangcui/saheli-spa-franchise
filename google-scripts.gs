@@ -1,5 +1,5 @@
 function doPost(e) {
-  var targetEmail = "gloriacloudco@gmail.com";
+  var targetEmail = "gloriacloudco@gmail.com, skincare108@yahoo.com";
   
   // High-Contrast Luxury Colors
   var bgPage = "#FFFFFF";       // Outer email background (White)
@@ -15,21 +15,32 @@ function doPost(e) {
     data = e.parameter;
   }
   
+  var formType = data.form_type || "franchise";
   var customerEmail = data.personal_email || data.email || data.person_email || "";
   var customerName = data.personal_name || data.name || "Prospective Partner";
 
   // Data mapping
-  var displayData = [
-    { label: "Full Name", value: customerName },
-    { label: "Email Address", value: customerEmail },
-    { label: "Desired Territory", value: data.desired_territory },
-    { label: "Net Worth", value: data.net_worth },
-    { label: "Liquid Capital", value: data.liquid_capital },
-    { label: "Annual Income", value: data.annual_income },
-    { label: "Current Company", value: data.current_company },
-    { label: "Current Position", value: data.current_position },
-    { label: "Signature", value: data.signature }
-  ];
+  var displayData = [];
+  
+  if (formType === "contact") {
+    displayData = [
+      { label: "Full Name", value: customerName },
+      { label: "Email Address", value: customerEmail },
+      { label: "Message", value: data.message }
+    ];
+  } else {
+    displayData = [
+      { label: "Full Name", value: customerName },
+      { label: "Email Address", value: customerEmail },
+      { label: "Desired Territory", value: data.desired_territory },
+      { label: "Net Worth", value: data.net_worth },
+      { label: "Liquid Capital", value: data.liquid_capital },
+      { label: "Annual Income", value: data.annual_income },
+      { label: "Current Company", value: data.current_company },
+      { label: "Current Position", value: data.current_position },
+      { label: "Signature", value: data.signature }
+    ];
+  }
 
   // Robust Table Row Helper
   function createRow(item) {
@@ -57,6 +68,9 @@ function doPost(e) {
   `;
 
   // --- MERCHANT EMAIL ---
+  var emailTitle = formType === "contact" ? "New Contact Message" : "New Application Received";
+  var emailSubtitle = formType === "contact" ? "A new message has been submitted through the contact form." : "A new franchise inquiry has been submitted through the website.";
+  
   var merchantHtml = `
     <div style="background-color: ${bgPage}; margin: 0; padding: 0; width: 100% !important;">
       <center style="width: 100%; background-color: ${bgPage}; padding: 50px 0;">
@@ -65,9 +79,9 @@ function doPost(e) {
             <td>
               ${headerHtml}
               <div style="padding: 60px 40px; text-align: center;">
-                <h2 style="font-family: 'Playfair Display', Georgia, serif; font-size: 32px; color: ${textWhite}; font-style: italic; font-weight: 400; margin: 0 0 20px 0; text-align: center;">New Application Received</h2>
+                <h2 style="font-family: 'Playfair Display', Georgia, serif; font-size: 32px; color: ${textWhite}; font-style: italic; font-weight: 400; margin: 0 0 20px 0; text-align: center;">${emailTitle}</h2>
                 <div style="font-family: 'Manrope', Arial, sans-serif; font-size: 17px; color: ${textWhite}; line-height: 1.6; margin-bottom: 45px; opacity: 0.8; text-align: center;">
-                  A new franchise inquiry has been submitted through the website. Details are provided below:
+                  ${emailSubtitle} Details are provided below:
                 </div>
                 
                 <table border="0" cellpadding="0" cellspacing="0" width="100%" style="text-align: left;">
@@ -77,7 +91,7 @@ function doPost(e) {
                 <div style="margin-top: 60px; padding: 35px; background-color: #000000; border-left: 3px solid ${brightYellow}; text-align: left;">
                   <div style="font-family: 'Montserrat', Arial, sans-serif; font-size: 13px; font-weight: 700; color: ${brightYellow}; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 12px;">Action Required</div>
                   <div style="font-family: 'Manrope', Arial, sans-serif; font-size: 16px; color: ${textWhite}; line-height: 1.6; opacity: 0.8;">
-                    Please contact the applicant within 24-48 business hours to initiate the discovery phase.
+                    ${formType === "contact" ? "Please review the message and respond to the customer at your earliest convenience." : "Please contact the applicant within 24-48 business hours to initiate the discovery phase."}
                   </div>
                 </div>
               </div>
@@ -93,7 +107,7 @@ function doPost(e) {
     </div>
   `;
 
-  // --- CUSTOMER EMAIL ---
+  // --- CUSTOMER EMAIL (Only for Franchise) ---
   var customerHtml = `
     <div style="background-color: ${bgPage}; margin: 0; padding: 0; width: 100% !important;">
       <center style="width: 100%; background-color: ${bgPage}; padding: 50px 0;">
@@ -130,13 +144,16 @@ function doPost(e) {
   `;
 
   try {
+    var subject = formType === "contact" ? "NEW CONTACT FORM MESSAGE: " + customerName : "NEW FRANCHISE APPLICATION: " + customerName;
+    
     MailApp.sendEmail({
       to: targetEmail,
-      subject: "NEW FRANCHISE APPLICATION: " + customerName,
+      subject: subject,
       htmlBody: merchantHtml
     });
     
-    if (customerEmail) {
+    // Only send customer confirmation if it's NOT a contact form
+    if (formType !== "contact" && customerEmail) {
       MailApp.sendEmail({
         to: customerEmail,
         subject: "Your Saheli Spa Application Status",
